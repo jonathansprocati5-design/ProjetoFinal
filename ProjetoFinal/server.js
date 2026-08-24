@@ -12,7 +12,7 @@ import disciplinaRoutes from './routes/disciplinaRoutes.js';
 
 // Configuração inicial do Express
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3001;
 
 // Permite que o servidor entenda JSON no corpo das requisições
 app.use(express.json());
@@ -21,6 +21,10 @@ app.use(express.json());
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 app.use(express.static(path.join(__dirname, 'views')));
+
+app.get('/',(req, res) => {
+    res.sendFile(path.join(__dirname, 'view', 'telageral.html'));
+});
 
 
 // --- Rotas da API ---
